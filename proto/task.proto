@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package task;
+
+option go_package = "taskservice/gen/task";
+
+service TaskService {
+  rpc CreateTask(CreateTaskRequest) returns (Task);
+  rpc GetTask(GetTaskRequest) returns (Task);
+  rpc ListTasks(ListTasksRequest) returns (stream Task); // server-streaming
+}
+
+message Task {
+  string id = 1;
+  string title = 2;
+  bool done = 3;
+}
+
+message CreateTaskRequest {
+  string title = 1;
+}
+
+message GetTaskRequest {
+  string id = 1;
+}
+
+message ListTasksRequest {}
